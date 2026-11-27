@@ -1,0 +1,269 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg_page: #1c2431;
+  --bg_card: #1f2937;
+  --bg_slot: #273549;
+  --text_primary: #ffffff;
+  --text_secondary: #d5d4d8;
+  --accent: #10b981;
+  --accent_hover: #0ea572;
+  --border: rgba(255, 255, 255, 0.08);
+  --divider: #2f3a4a;
+  --radius_card: 12px;
+  --radius_btn: 6px;
+  --radius_slot: 6px;
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: var(--font);
+  background: var(--bg_page);
+  color: var(--text_primary);
+}
+
+.card {
+  width: 100%;
+  max-width: 550px;
+  padding: 3.5rem 3.25rem;
+  background: var(--bg_card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius_card);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.card_header {
+  margin-bottom: 2.75rem;
+}
+
+.card_title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text_primary);
+}
+
+.card_title_accent {
+  color: var(--accent);
+}
+
+.card_subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--text_secondary);
+  line-height: 1.4;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.option_length {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.option_label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text_secondary);
+}
+
+.option_number {
+  width: 5.5rem;
+  padding: 0.55rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+  background: var(--bg_slot);
+  border: 1px solid transparent;
+  border-radius: var(--radius_slot);
+  outline: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  transition: border-color 0.15s ease;
+}
+
+.option_number::-webkit-inner-spin-button,
+.option_number::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.option_number:focus {
+  border-color: var(--accent);
+}
+
+.option_number:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.option_toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.75rem;
+}
+
+.option_check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text_secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.option_check input {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  border: 2px solid #4b5563;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.option_check input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='M2 6l3 3 5-5'/%3E%3C/svg%3E");
+  background-size: 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.option_check input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.35rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text_primary);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius_btn);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background: var(--accent_hover);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.divider {
+  margin: 2.25rem 0;
+  border: none;
+  border-top: 1px solid var(--divider);
+}
+
+.passwords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.password_slot {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  background: var(--bg_slot);
+  border-radius: var(--radius_slot);
+  word-break: break-all;
+  text-align: center;
+  cursor: default;
+  user-select: all;
+  transition: background-color 0.15s ease;
+}
+
+.password_slot:not(:empty) {
+  cursor: pointer;
+  user-select: none;
+}
+
+.password_slot:not(:empty):hover {
+  background: #2e4057;
+}
+
+.password_slot.copied {
+  outline: 1px solid var(--accent);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text_primary);
+  background: var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, calc(100% + 2rem));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.toast.is_visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 2.25rem 1.5rem;
+  }
+
+  .passwords {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="card_header">
+        <h1 class="card_title">
+          Generate a<br />
+          <span class="card_title_accent">random password</span>
+        </h1>
+        <p class="card_subtitle">Never use an insecure password again.</p>
+      </header>
+
+      <div class="options">
+        <div class="option option_length">
+          <label class="option_label" for="length_input">Length</label>
+          <input
+            class="option_number"
+            type="number"
+            id="length_input"
+            min="1"
+            max="100"
+            value="15"
+          />
+        </div>
+
+        <div class="option option_toggles">
+          <label class="option_check">
+            <input type="checkbox" id="numbers_toggle" checked />
+            <span>Numbers</span>
+          </label>
+          <label class="option_check">
+            <input type="checkbox" id="symbols_toggle" checked />
+            <span>Symbols</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="button" class="btn" id="generate_btn">
+        Generate passwords
+      </button>
+
+      <hr class="divider" />
+
+      <div class="passwords">
+        <div class="password_slot" id="password_one" aria-live="polite"></div>
+        <div class="password_slot" id="password_two" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      Password Copied!
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
